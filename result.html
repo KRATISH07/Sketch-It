@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Results - Scribble Clone</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h2>Nice job, <span id="resultName"></span>!</h2>
+    <p>Here's what you drew:</p>
+    <img id="drawingImage" />
+    <br />
+    <a href="index.html"><button>Play Again</button></a>
+  </div>
+
+  <script>
+    document.getElementById('resultName').textContent = localStorage.getItem('playerName');
+    const image = localStorage.getItem('drawing');
+    if (image) {
+      document.getElementById('drawingImage').src = image;
+    }
+  </script>
+</body>
+</html>

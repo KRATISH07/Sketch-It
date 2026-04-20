@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Draw - Scribble Clone</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="container">
+        <h2>Hello, <span id="playerNameDisplay"></span>! Draw something...</h2>
+        <canvas id="canvas" width="500" height="400"></canvas>
+        <br />
+        <button onclick="clearCanvas()">Clear</button>
+        <button onclick="submitDrawing()">Finish</button>
+    </div>
+    
+    <div id="gameInfo">
+        <p id="roundInfo"></p>
+        <p id="timer"></p>
+        <p><strong>Players:</strong></p>
+        <ul id="playerList"></ul>
+    </div>
+
+    <canvas id="canvas" width="500" height="400"></canvas>
+
+    <div id="chatBox">
+        <input id="guessInput" placeholder="Type your guess..." />
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.getElementById('playerNameDisplay').textContent = localStorage.getItem('playerName') || 'Player';
+        setupCanvas();
+    </script>
+    <script src="/socket.io/socket.io.js"></script>
+</body>
+
+</html>
